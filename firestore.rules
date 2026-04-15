@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: clients
+    // Fields: name, cnpj, address, phone, email
+    //
+    // Collection: products
+    // Fields: id, name, type, width, height, micra, color, weightPerThousand, extrusion, cutting
+    //
+    // Collection: orders
+    // Fields: clientId, clientName, totalValue, totalWeight, status, date
+    //
+    // Collection: stock
+    // Fields: name, quantity, minQuantity, supplier, category, unit
+    //
+    // Collection: finance
+    // Fields: description, value, dueDate, status, type
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "souplastic.oficial@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidString(val, min, max) {
+      return val is string && val.size() >= min && val.size() <= max;
+    }
+
+    // Rules for all collections (Simplified for initial setup, restricted to authenticated users)
+    match /{path=**} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

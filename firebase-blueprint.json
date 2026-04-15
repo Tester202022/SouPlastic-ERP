@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Client": {
+      "title": "Client",
+      "description": "Customer information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "cnpj": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["name", "cnpj"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Industrial product definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["Sacola", "Saco", "Envelope", "Bobina"] },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "micra": { "type": "number" },
+        "color": { "type": "string" },
+        "weightPerThousand": { "type": "number" },
+        "extrusion": { "type": "string" },
+        "cutting": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Sales order",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "totalValue": { "type": "number" },
+        "totalWeight": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pendente", "Em Produção", "Pronto", "Expedição", "Entregue"] },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "date", "status"]
+    },
+    "StockItem": {
+      "title": "StockItem",
+      "description": "Raw material or finished product in stock",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "quantity": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "supplier": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" }
+      },
+      "required": ["name", "quantity"]
+    },
+    "FinanceItem": {
+      "title": "FinanceItem",
+      "description": "Financial record (accounts payable/receivable)",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string" },
+        "value": { "type": "number" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Pago", "Pendente"] },
+        "type": { "type": "string", "enum": ["Receber", "Pagar"] }
+      },
+      "required": ["description", "value", "dueDate", "status", "type"]
+    }
+  },
+  "firestore": {
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Collection of clients"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of sales orders"
+    },
+    "/stock/{itemId}": {
+      "schema": "StockItem",
+      "description": "Collection of stock items"
+    },
+    "/finance/{financeId}": {
+      "schema": "FinanceItem",
+      "description": "Collection of financial records"
+    }
+  }
+}

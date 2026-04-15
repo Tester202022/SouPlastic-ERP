@@ -1,0 +1,6 @@
+{
+  "name": "SouPlastic ERP",
+  "description": "Sistema de gestão industrial para fábrica de plásticos flexíveis, com controle de estoque, pedidos e financeiro integrado ao Firebase.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
